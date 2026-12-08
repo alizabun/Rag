@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "block_id": "blk_6747323096784349069",
+  "model": "lstm_next_event",
+  "score": 10.79,
+  "threshold": 3.4226,
+  "query_mode": "bridge",
+  "signature": {
+    "problem_events": [
+      "E7"
+    ],
+    "missing_events": [
+      "E11",
+      "E26",
+      "E9"
+    ],
+    "deficit_events": [
+      "E5"
+    ],
+    "stages": [
+      "write_pipeline",
+      "register"
+    ],
+    "components": [
+      "dfs.DataNode$DataXceiver",
+      "dfs.DataNode$PacketResponder",
+      "dfs.FSNamesystem"
+    ],
+    "failure_patterns": [
+      "write_pipeline_failure",
+      "replica_not_registered"
+    ],
+    "events": [
+      {
+        "event_id": "E7",
+        "kind": "error",
+        "stage": "write_pipeline",
+        "component": "dfs.DataNode$DataXceiver",
+        "observed": 1,
+        "expected": null,
+        "weight": 1.0,
+        "status": "unexpected",
+        "desc_tr": "DataNode blok yazımı sırasında istisna aldı; yazma hattı bozuldu.",
+        "desc_en": "DataNode received an exception during writeBlock; the write pipeline broke (e.g. IOException, connection reset, timeout)."
+      },
+      {
+        "event_id": "E5",
+        "kind": "normal",
+        "stage": "write_pipeline",
+        "component": "dfs.DataNode$DataXceiver",
+        "observed": 1,
+        "expected": 3,
+        "weight": 0.5966,
+        "status": "deficit",
+        "desc_tr": "DataNode yazma hattında bloğu almaya başladı.",
+        "desc_en": "DataNode started receiving the block in the write pipeline."
+      },
+      {
+        "event_id": "E11",
+        "kind": "normal",
+        "stage": "write_pipeline",
+        "component": "dfs.DataNode$PacketResponder",
+        "observed": 0,
+        "expected": 3,
+        "weight": 0.0,
+        "status": "missing",
+        "desc_tr": "Yazma hattındaki onay iş parçacığı normal şekilde kapandı.",
+        "desc_en": "PacketResponder thread terminated normally at the end of the block write."
+      },
+      {
+        "event_id": "E26",
+        "kind": "normal",
+        "stage": "register",
+        "component": "dfs.FSNamesystem",
+        "observed": 0,
+        "expected": 3,
+        "weight": 0.0,
+        "status": "missing",
+        "desc_tr": "NameNode bir DataNode'daki kopyayı blok haritasına kaydetti.",
+        "desc_en": "NameNode registered a DataNode replica of the block in the blockMap."
+      },
+      {
+        "event_id": "E9",
+        "kind": "normal",
+        "stage": "write_pipeline",
+        "component": "dfs.DataNode$PacketResponder",
+        "observed": 0,
+        "expected": 3,
+        "weight": 0.0,
+        "status": "missing",
+        "desc_tr": "DataNode bloğun tamamını aldı (yazma başarıyla bitti).",
+        "desc_en": "DataNode finished receiving the whole block (successful write of one replica)."
+      }
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "symptom-1",
+      "purpose": "symptom",
+      "text": "HDFS block anomaly. DataNode received an exception during writeBlock; the write pipeline broke (e.g. IOException, connection reset, timeout). Expected lifecycle events missing or too few: PacketResponder thread terminated normally at the end of the block write (observed 0 of 3); NameNode registered a DataNode replica of the block in the blockMap (observed 0 of 3); DataNode finished receiving the whole block (successful write of one replica) (observed 0 of 3)",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [],
+        "components": [
+          "dfs.DataNode$DataXceiver",
+          "dfs.DataNode$PacketResponder",
+          "dfs.FSNamesystem"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "cause-1",
+      "purpose": "cause",
+      "text": "HDFS write pipeline failure: DataNode exception during block write, causes such as network timeout, disk error or xceiver limit",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [
+          "doc",
+          "jira"
+        ],
+        "components": [
+          "dfs.DataNode"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "remediation-1",
+      "purpose": "remediation",
+      "text": "How to recover from HDFS write pipeline failure and DataNode errors during block write, check DataNode health and logs",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [
+          "doc",
+          "command"
+        ],
+        "components": [],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "cause-2",
+      "purpose": "cause",
+      "text": "NameNode did not register all block replicas: missing addStoredBlock, block report problems, under-replicated block",
+      "weight": 0.6,
+      "filters": {
+        "source_types": [
+          "doc",
+          "jira"
+        ],
+        "components": [
+          "dfs.FSNamesystem"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "remediation-2",
+      "purpose": "remediation",
+      "text": "How to find and fix under-replicated or missing HDFS blocks with hdfs fsck and block reports",
+      "weight": 0.6,
+      "filters": {
+        "source_types": [
+          "doc",
+          "command"
+        ],
+        "components": [],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "case-1",
+      "purpose": "case_lookup",
+      "text": "writeBlock received exception ; writeBlock exception ; write pipeline failure",
+      "weight": 0.8,
+      "filters": {
+        "source_types": [
+          "jira"
+        ],
+        "components": [],
+        "stages": []
+      }
+    }
+  ],
+  "summary_tr": "blk_6747323096784349069 bloğu lstm_next_event modeli tarafından anomali olarak değerlendirildi (skor 10.790, eşik 3.423). Sorunlu olaylar: E7 – DataNode blok yazımı sırasında istisna aldı; yazma hattı bozuldu. Hiç görülmeyen beklenen olaylar: E11, E26, E9. Beklenenden az görülen olaylar: E5. Olası arıza türü: Yazma hattı arızası.",
+  "summary_en": "Block blk_6747323096784349069 flagged by lstm_next_event (score 10.790, threshold 3.423).\n- Unexpected event E7 x1: DataNode received an exception during writeBlock; the write pipeline broke (e.g. IOException, connection reset, timeout).\n- Expected event E11 observed 0/3: PacketResponder thread terminated normally at the end of the block write.\n- Expected event E26 observed 0/3: NameNode registered a DataNode replica of the block in the blockMap.\n- Expected event E9 observed 0/3: DataNode finished receiving the whole block (successful write of one replica).\n- Expected event E5 observed 1/3: DataNode started receiving the block in the write pipeline.\nSuspected failure type: write pipeline failure.",
+  "log_excerpt": [
+    "  1. BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+    "  2. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  3. writeBlock <BLK> received exception <*>"
+  ],
+  "warnings": []
+}

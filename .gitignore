@@ -1,0 +1,13 @@
+# Gizli anahtarlar: ASLA GitHub'a gönderme
+.env
+
+# Büyük ve yeniden üretilebilir dosyalar
+data/raw/
+data/processed/
+indexes/
+results/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

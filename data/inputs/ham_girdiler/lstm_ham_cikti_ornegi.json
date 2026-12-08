@@ -1,0 +1,71 @@
+{
+ "aciklama": "Emin'in LSTM modelinin ham çıktısı (köprüye girmeden önceki hali). Alarm: skor >= esik.",
+ "esik": 3.4226,
+ "blok": {
+  "block_id": "blk_-7348861589840000641",
+  "uzunluk": 22,
+  "skor": 10.82,
+  "adimlar": [
+   {
+    "adim": 5,
+    "gelen": "Receiving empty packet for block <BLK>",
+    "gelme_olasiligi": 1.51e-11,
+    "beklenen": "PacketResponder <*> for block <BLK> terminating",
+    "beklenen_olasilik": 0.965,
+    "ozet": "Adim 5: 'Receiving empty packet for block <BLK>' geldi, oysa 'PacketResponder <*> for block <BLK> terminating' bekleniyordu (%96.5)."
+   },
+   {
+    "adim": 9,
+    "gelen": "Receiving empty packet for block <BLK>",
+    "gelme_olasiligi": 6.46e-10,
+    "beklenen": "PacketResponder <*> for block <BLK> terminating",
+    "beklenen_olasilik": 0.969,
+    "ozet": "Adim 9: 'Receiving empty packet for block <BLK>' geldi, oysa 'PacketResponder <*> for block <BLK> terminating' bekleniyordu (%96.9)."
+   },
+   {
+    "adim": 6,
+    "gelen": "Receiving empty packet for block <BLK>",
+    "gelme_olasiligi": 7.52e-09,
+    "beklenen": "PacketResponder <*> for block <BLK> terminating",
+    "beklenen_olasilik": 0.799,
+    "ozet": "Adim 6: 'Receiving empty packet for block <BLK>' geldi, oysa 'PacketResponder <*> for block <BLK> terminating' bekleniyordu (%79.9)."
+   }
+  ],
+  "grup": "yakalanan",
+  "etiket": 1,
+  "olaylar": [
+   1,
+   1,
+   2,
+   1,
+   18,
+   18,
+   3,
+   4,
+   18,
+   3,
+   4,
+   3,
+   4,
+   5,
+   5,
+   5,
+   33,
+   33,
+   33,
+   17,
+   17,
+   17
+  ]
+ },
+ "kullanilan_sablonlar": {
+  "1": "Receiving block <BLK> src: <IP> dest: <IP>",
+  "2": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+  "3": "PacketResponder <*> for block <BLK> terminating",
+  "4": "Received block <BLK> of size <*> from <IP>",
+  "5": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+  "17": "Deleting block <BLK> file <*>",
+  "18": "Receiving empty packet for block <BLK>",
+  "33": "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>"
+ }
+}

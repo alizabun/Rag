@@ -1,0 +1,16 @@
+# Adım 1: veri toplama
+requests
+beautifulsoup4
+lxml
+tqdm
+# Adım 2: temizleme ve parçalama
+langchain-text-splitters
+transformers
+# Adım 3: indeksleme (torch'u ÖNCE ayrı kur, README'ye bak)
+sentence-transformers
+faiss-cpu
+rank_bm25
+# Adım 6: rapor üretimi (Gemini)
+google-genai
+python-dotenv
+pydantic

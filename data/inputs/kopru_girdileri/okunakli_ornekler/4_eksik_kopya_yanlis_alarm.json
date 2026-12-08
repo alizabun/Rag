@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "block_id": "blk_8740760417862013673",
+  "model": "lstm_next_event",
+  "score": 5.36,
+  "threshold": 3.4226,
+  "query_mode": "bridge",
+  "signature": {
+    "problem_events": [
+      "E18",
+      "E25"
+    ],
+    "missing_events": [],
+    "deficit_events": [],
+    "stages": [
+      "replicate"
+    ],
+    "components": [
+      "dfs.DataNode",
+      "dfs.FSNamesystem"
+    ],
+    "failure_patterns": [
+      "under_replication"
+    ],
+    "events": [
+      {
+        "event_id": "E18",
+        "kind": "info",
+        "stage": "replicate",
+        "component": "dfs.DataNode",
+        "observed": 1,
+        "expected": null,
+        "weight": 1.0,
+        "status": "unexpected",
+        "desc_tr": "DataNode bloğu başka bir DataNode'a aktarmak için iş parçacığı başlattı.",
+        "desc_en": "DataNode started a thread to transfer the block to another DataNode (re-replication ordered by NameNode)."
+      },
+      {
+        "event_id": "E25",
+        "kind": "info",
+        "stage": "replicate",
+        "component": "dfs.FSNamesystem",
+        "observed": 1,
+        "expected": null,
+        "weight": 0.5742,
+        "status": "unexpected",
+        "desc_tr": "NameNode eksik kopyalı bloğu çoğaltması için bir DataNode'a talimat verdi.",
+        "desc_en": "NameNode asked a DataNode to replicate an under-replicated block to other DataNode(s)."
+      }
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "symptom-1",
+      "purpose": "symptom",
+      "text": "HDFS block anomaly. DataNode started a thread to transfer the block to another DataNode (re-replication ordered by NameNode). NameNode asked a DataNode to replicate an under-replicated block to other DataNode(s).",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [],
+        "components": [
+          "dfs.DataNode",
+          "dfs.FSNamesystem"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "cause-1",
+      "purpose": "cause",
+      "text": "Why HDFS NameNode schedules re-replication: under-replicated block after a DataNode failure, lost or corrupt replica",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [
+          "doc",
+          "jira"
+        ],
+        "components": [
+          "dfs.FSNamesystem",
+          "dfs.DataNode"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "remediation-1",
+      "purpose": "remediation",
+      "text": "How to monitor and resolve under-replicated HDFS blocks: hdfs fsck, dfsadmin -report, DataNode health",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [
+          "doc",
+          "command"
+        ],
+        "components": [],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "case-1",
+      "purpose": "case_lookup",
+      "text": "Starting thread to transfer block to ; transfer block thread ; re-replication ; ask to replicate to datanode(s) ; under-replicated block ; ask to replicate",
+      "weight": 0.8,
+      "filters": {
+        "source_types": [
+          "jira"
+        ],
+        "components": [],
+        "stages": []
+      }
+    }
+  ],
+  "summary_tr": "blk_8740760417862013673 bloğu lstm_next_event modeli tarafından anomali olarak değerlendirildi (skor 5.360, eşik 3.423). Sorunlu olaylar: E18 – DataNode bloğu başka bir DataNode'a aktarmak için iş parçacığı başlattı; E25 – NameNode eksik kopyalı bloğu çoğaltması için bir DataNode'a talimat verdi. Olası arıza türü: Eksik kopya ve yeniden çoğaltma.",
+  "summary_en": "Block blk_8740760417862013673 flagged by lstm_next_event (score 5.360, threshold 3.423).\n- Unexpected event E18 x1: DataNode started a thread to transfer the block to another DataNode (re-replication ordered by NameNode).\n- Unexpected event E25 x1: NameNode asked a DataNode to replicate an under-replicated block to other DataNode(s).\nSuspected failure type: under replication.",
+  "log_excerpt": [
+    "  1. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  2. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  3. BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+    "  4. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  5. PacketResponder <*> for block <BLK> terminating",
+    "  6. Received block <BLK> of size <*> from <IP>",
+    "  7. <IP> Starting thread to transfer block <BLK> to <IP>",
+    "  8. BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+    "  9. PacketResponder <*> for block <BLK> terminating",
+    " 10. Received block <BLK> of size <*> from <IP>",
+    " 11. Receiving block <BLK> src: <IP> dest: <IP>",
+    " 12. PacketResponder <*> for block <BLK> terminating",
+    " 13. Received block <BLK> of size <*> from <IP>",
+    " 14. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 15. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 16. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 17. <IP>:Transmitted block <BLK> to <IP>",
+    " 18. Received block <BLK> src: <IP> dest: <IP> of size <*>",
+    " 19. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 20. Deleting block <BLK> file <*>"
+  ],
+  "warnings": []
+}

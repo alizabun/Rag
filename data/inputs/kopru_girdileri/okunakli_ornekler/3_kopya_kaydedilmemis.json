@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "block_id": "blk_2580538676052527085",
+  "model": "lstm_next_event",
+  "score": 7.09,
+  "threshold": 3.4226,
+  "query_mode": "bridge",
+  "signature": {
+    "problem_events": [
+      "E27",
+      "E20",
+      "E25"
+    ],
+    "missing_events": [],
+    "deficit_events": [],
+    "stages": [
+      "register",
+      "delete",
+      "replicate"
+    ],
+    "components": [
+      "dfs.FSNamesystem",
+      "dfs.FSDataset"
+    ],
+    "failure_patterns": [
+      "replica_not_registered",
+      "deletion_inconsistency",
+      "under_replication"
+    ],
+    "events": [
+      {
+        "event_id": "E27",
+        "kind": "warning",
+        "stage": "register",
+        "component": "dfs.FSNamesystem",
+        "observed": 1,
+        "expected": null,
+        "weight": 1.0,
+        "status": "unexpected",
+        "desc_tr": "NameNode aynı kopya için gereksiz (tekrarlı) kayıt isteği aldı.",
+        "desc_en": "NameNode received a redundant addStoredBlock request for a replica it already knows."
+      },
+      {
+        "event_id": "E20",
+        "kind": "error",
+        "stage": "delete",
+        "component": "dfs.FSDataset",
+        "observed": 1,
+        "expected": null,
+        "weight": 0.3502,
+        "status": "unexpected",
+        "desc_tr": "DataNode silinecek bloğu kendi kaydında bulamadı.",
+        "desc_en": "DataNode could not delete the block because it was not found in its volumeMap (block already gone or metadata inconsistent)."
+      },
+      {
+        "event_id": "E25",
+        "kind": "info",
+        "stage": "replicate",
+        "component": "dfs.FSNamesystem",
+        "observed": 1,
+        "expected": null,
+        "weight": 0.3277,
+        "status": "unexpected",
+        "desc_tr": "NameNode eksik kopyalı bloğu çoğaltması için bir DataNode'a talimat verdi.",
+        "desc_en": "NameNode asked a DataNode to replicate an under-replicated block to other DataNode(s)."
+      }
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "symptom-1",
+      "purpose": "symptom",
+      "text": "HDFS block anomaly. NameNode received a redundant addStoredBlock request for a replica it already knows. DataNode could not delete the block because it was not found in its volumeMap (block already gone or metadata inconsistent). NameNode asked a DataNode to replicate an under-replicated block to other DataNode(s).",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [],
+        "components": [
+          "dfs.FSNamesystem",
+          "dfs.FSDataset"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "cause-1",
+      "purpose": "cause",
+      "text": "NameNode did not register all block replicas: missing addStoredBlock, block report problems, under-replicated block",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [
+          "doc",
+          "jira"
+        ],
+        "components": [
+          "dfs.FSNamesystem"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "remediation-1",
+      "purpose": "remediation",
+      "text": "How to find and fix under-replicated or missing HDFS blocks with hdfs fsck and block reports",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [
+          "doc",
+          "command"
+        ],
+        "components": [],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "cause-2",
+      "purpose": "cause",
+      "text": "HDFS block deletion inconsistency: block not found in DataNode volumeMap, orphan block not belonging to any file",
+      "weight": 0.6,
+      "filters": {
+        "source_types": [
+          "doc",
+          "jira"
+        ],
+        "components": [
+          "dfs.FSDataset",
+          "dfs.FSNamesystem"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "remediation-2",
+      "purpose": "remediation",
+      "text": "How to resolve HDFS orphan or inconsistent blocks between NameNode and DataNode, block report and fsck",
+      "weight": 0.6,
+      "filters": {
+        "source_types": [
+          "doc",
+          "command"
+        ],
+        "components": [],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "case-1",
+      "purpose": "case_lookup",
+      "text": "NameSystem.addStoredBlock: Redundant addStoredBlock request received for on size ; redundant addStoredBlock ; duplicate block report ; Unexpected error trying to delete block . BlockInfo not found in volumeMap ; BlockInfo not found in volumeMap ; unexpected error deleting block ; ask to replicate to datanode(s) ; under-replicated block ; ask to replicate",
+      "weight": 0.8,
+      "filters": {
+        "source_types": [
+          "jira"
+        ],
+        "components": [],
+        "stages": []
+      }
+    }
+  ],
+  "summary_tr": "blk_2580538676052527085 bloğu lstm_next_event modeli tarafından anomali olarak değerlendirildi (skor 7.090, eşik 3.423). Sorunlu olaylar: E27 – NameNode aynı kopya için gereksiz (tekrarlı) kayıt isteği aldı; E20 – DataNode silinecek bloğu kendi kaydında bulamadı; E25 – NameNode eksik kopyalı bloğu çoğaltması için bir DataNode'a talimat verdi. Olası arıza türü: Kopya NameNode'a kaydedilmedi.",
+  "summary_en": "Block blk_2580538676052527085 flagged by lstm_next_event (score 7.090, threshold 3.423).\n- Unexpected event E27 x1: NameNode received a redundant addStoredBlock request for a replica it already knows.\n- Unexpected event E20 x1: DataNode could not delete the block because it was not found in its volumeMap (block already gone or metadata inconsistent).\n- Unexpected event E25 x1: NameNode asked a DataNode to replicate an under-replicated block to other DataNode(s).\nSuspected failure type: replica not registered.",
+  "log_excerpt": [
+    "  1. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  2. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  3. BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+    "  4. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  5. PacketResponder <*> for block <BLK> terminating",
+    "  6. Received block <BLK> of size <*> from <IP>",
+    "  7. PacketResponder <*> for block <BLK> terminating",
+    "  8. Received block <BLK> of size <*> from <IP>",
+    "  9. PacketResponder <*> for block <BLK> terminating",
+    " 10. Received block <BLK> of size <*> from <IP>",
+    " 11. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 12. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 13. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 14. BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+    " 15. <IP> Starting thread to transfer block <BLK> to <IP>",
+    " 16. Receiving block <BLK> src: <IP> dest: <IP>",
+    " 17. <IP>:Transmitted block <BLK> to <IP>",
+    " 18. Received block <BLK> src: <IP> dest: <IP> of size <*>",
+    " 19. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 20. BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for <BLK> on <IP> size <*>",
+    " 21. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 22. Deleting block <BLK> file <*>",
+    " 23. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 24. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 25. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 26. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 27. Deleting block <BLK> file <*>",
+    " 28. Deleting block <BLK> file <*>",
+    " 29. Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap.",
+    " 30. Deleting block <BLK> file <*>"
+  ],
+  "warnings": []
+}

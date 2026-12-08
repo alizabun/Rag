@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "block_id": "blk_7893451706021069566",
+  "model": "lstm_next_event",
+  "score": 2.05,
+  "threshold": 3.4226,
+  "query_mode": "bridge",
+  "signature": {
+    "problem_events": [],
+    "missing_events": [],
+    "deficit_events": [],
+    "stages": [],
+    "components": [],
+    "failure_patterns": [],
+    "events": []
+  },
+  "queries": [
+    {
+      "query_id": "symptom-1",
+      "purpose": "symptom",
+      "text": "HDFS block flagged as anomalous without clear lifecycle deviation",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [],
+        "components": [],
+        "stages": []
+      }
+    }
+  ],
+  "summary_tr": "blk_7893451706021069566 bloğu lstm_next_event modeli tarafından normal olarak değerlendirildi (skor 2.050, eşik 3.423).",
+  "summary_en": "Block blk_7893451706021069566 flagged by lstm_next_event (score 2.050, threshold 3.423).",
+  "log_excerpt": [
+    "  1. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  2. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  3. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  4. BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+    "  5. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    "  6. PacketResponder <*> for block <BLK> terminating",
+    "  7. Received block <BLK> of size <*> from <IP>",
+    "  8. PacketResponder <*> for block <BLK> terminating",
+    "  9. Received block <BLK> of size <*> from <IP>",
+    " 10. PacketResponder <*> for block <BLK> terminating",
+    " 11. Received block <BLK> of size <*> from <IP>",
+    " 12. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 13. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 14. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 15. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 16. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 17. Deleting block <BLK> file <*>",
+    " 18. Deleting block <BLK> file <*>",
+    " 19. Deleting block <BLK> file <*>"
+  ],
+  "warnings": [
+    "Model bloğu normal buldu (skor < eşik); köprü normalde yalnızca anomaliler için çağrılır.",
+    "Normal yaşam döngüsünden sapma bulunamadı; model kararı olay sayılarıyla açıklanamıyor."
+  ]
+}

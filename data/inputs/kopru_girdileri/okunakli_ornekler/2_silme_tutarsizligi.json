@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "block_id": "blk_9005275008606191176",
+  "model": "lstm_next_event",
+  "score": 6.23,
+  "threshold": 3.4226,
+  "query_mode": "bridge",
+  "signature": {
+    "problem_events": [
+      "E20"
+    ],
+    "missing_events": [],
+    "deficit_events": [],
+    "stages": [
+      "delete"
+    ],
+    "components": [
+      "dfs.FSDataset"
+    ],
+    "failure_patterns": [
+      "deletion_inconsistency"
+    ],
+    "events": [
+      {
+        "event_id": "E20",
+        "kind": "error",
+        "stage": "delete",
+        "component": "dfs.FSDataset",
+        "observed": 1,
+        "expected": null,
+        "weight": 1.0,
+        "status": "unexpected",
+        "desc_tr": "DataNode silinecek bloğu kendi kaydında bulamadı.",
+        "desc_en": "DataNode could not delete the block because it was not found in its volumeMap (block already gone or metadata inconsistent)."
+      }
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "symptom-1",
+      "purpose": "symptom",
+      "text": "HDFS block anomaly. DataNode could not delete the block because it was not found in its volumeMap (block already gone or metadata inconsistent).",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [],
+        "components": [
+          "dfs.FSDataset"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "cause-1",
+      "purpose": "cause",
+      "text": "HDFS block deletion inconsistency: block not found in DataNode volumeMap, orphan block not belonging to any file",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [
+          "doc",
+          "jira"
+        ],
+        "components": [
+          "dfs.FSDataset",
+          "dfs.FSNamesystem"
+        ],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "remediation-1",
+      "purpose": "remediation",
+      "text": "How to resolve HDFS orphan or inconsistent blocks between NameNode and DataNode, block report and fsck",
+      "weight": 1.0,
+      "filters": {
+        "source_types": [
+          "doc",
+          "command"
+        ],
+        "components": [],
+        "stages": []
+      }
+    },
+    {
+      "query_id": "case-1",
+      "purpose": "case_lookup",
+      "text": "Unexpected error trying to delete block . BlockInfo not found in volumeMap ; BlockInfo not found in volumeMap ; unexpected error deleting block",
+      "weight": 0.8,
+      "filters": {
+        "source_types": [
+          "jira"
+        ],
+        "components": [],
+        "stages": []
+      }
+    }
+  ],
+  "summary_tr": "blk_9005275008606191176 bloğu lstm_next_event modeli tarafından anomali olarak değerlendirildi (skor 6.230, eşik 3.423). Sorunlu olaylar: E20 – DataNode silinecek bloğu kendi kaydında bulamadı. Olası arıza türü: Silme / meta veri tutarsızlığı.",
+  "summary_en": "Block blk_9005275008606191176 flagged by lstm_next_event (score 6.230, threshold 3.423).\n- Unexpected event E20 x1: DataNode could not delete the block because it was not found in its volumeMap (block already gone or metadata inconsistent).\nSuspected failure type: deletion inconsistency.",
+  "log_excerpt": [
+    "  1. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  2. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  3. Receiving block <BLK> src: <IP> dest: <IP>",
+    "  4. BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+    "  5. PacketResponder <*> for block <BLK> terminating",
+    "  6. Received block <BLK> of size <*> from <IP>",
+    "  7. PacketResponder <*> for block <BLK> terminating",
+    "  8. Received block <BLK> of size <*> from <IP>",
+    "  9. PacketResponder <*> for block <BLK> terminating",
+    " 10. Received block <BLK> of size <*> from <IP>",
+    " 11. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 12. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 13. BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <*>",
+    " 14. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 15. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 16. BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    " 17. Deleting block <BLK> file <*>",
+    " 18. Deleting block <BLK> file <*>",
+    " 19. Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap.",
+    " 20. Deleting block <BLK> file <*>"
+  ],
+  "warnings": []
+}
